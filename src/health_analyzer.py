@@ -6,11 +6,26 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_absolute_error, r2_score
 
 class HealthAnalyzer:
+    """Provide reusable statistical analyses and plots for health data."""
 
     def __init__(self, df):
+        """Initialize the analyzer using a copy of the health DataFrame.
+
+        Parameters
+        ----------
+        df : pandas.DataFrame
+            Health study data.
+        """
         self.df = df.copy()
 
     def descriptive_stats(self):
+        """Return mean, median, minimum, and maximum for numeric health variables.
+
+        Returns
+        -------
+        pandas.DataFrame
+            Descriptive statistics indexed by variable name.
+        """
         columns = [
             "age",
             "weight",
@@ -24,10 +39,24 @@ class HealthAnalyzer:
         ).T
 
     def disease_rate(self):
+        """Calculate the proportion of participants with disease status 1.
+
+        Returns
+        -------
+        float
+            Disease prevalence as a proportion between 0 and 1.
+        """
         return self.df["disease"].mean()
 
 
     def plot_bp_vs_age(self):
+        """Create a scatter plot of age against systolic blood pressure.
+
+        Returns
+        -------
+        matplotlib.axes.Axes
+            Axes containing the scatter plot.
+        """
         fig, ax = plt.subplots(figsize=(8, 5))
 
         ax.scatter(
@@ -44,6 +73,15 @@ class HealthAnalyzer:
 
 
     def simple_regression(self):
+        """Fit and evaluate linear regression of blood pressure on age.
+
+        Uses an 80/20 train/test split with random_state=42.
+
+        Returns
+        -------
+        dict
+            Intercept, age coefficient, test R², and test MAE.
+        """
         X = self.df[["age"]]
         y = self.df["systolic_bp"]
 
@@ -70,6 +108,15 @@ class HealthAnalyzer:
 
     
     def multiple_regression(self):
+        """Fit blood pressure regression on age, weight, and cholesterol.
+
+        Uses an 80/20 train/test split with random_state=42.
+
+        Returns
+        -------
+        dict
+            Intercept, three coefficients, test R², and test MAE.
+        """
         features = ["age", "weight", "cholesterol"]
 
         X = self.df[features]
